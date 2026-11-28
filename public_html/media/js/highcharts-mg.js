@@ -45,7 +45,7 @@ Highcharts.theme =
 			style:
 			{
 				color: '#000',
-				font: '8pt Verdana, Dejavu Sans, sans-serif'
+				font: '8pt "Open Sans", sans-serif'
 			}
 		},
 		title:
@@ -55,7 +55,7 @@ Highcharts.theme =
 				color: '#333',
 				fontWeight: 'bold',
 				fontSize: '9pt',
-				fontFamily: 'Verdana, Dejavu Sans, sans-serif'
+				fontFamily: '"Open Sans", sans-serif'
 
 			}
 		}
@@ -75,7 +75,7 @@ Highcharts.theme =
 			style:
 			{
 				color: '#000',
-				font: '8pt Verdana, Dejavu Sans, sans-serif'
+				font: '8pt "Open Sans", sans-serif'
 			}
 		},
 		title:
@@ -85,7 +85,7 @@ Highcharts.theme =
 				color: '#333',
 				fontWeight: 'bold',
 				fontSize: '9pt',
-				fontFamily: 'Verdana, Dejavu Sans, sans-serif'
+				fontFamily: '"Open Sans", sans-serif'
 			}
 		}
 	},

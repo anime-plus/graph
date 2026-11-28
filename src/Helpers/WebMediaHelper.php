@@ -43,7 +43,7 @@ class WebMediaHelper
 	public static function addBasic($viewContext)
 	{
 		self::addJquery($viewContext);
-		$viewContext->meta->styles []= 'https://fonts.googleapis.com/css?family=Open+Sans|Ubuntu';
+		$viewContext->meta->styles []= 'https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap';
 		$viewContext->meta->styles []= '/media/css/core.css';
 		$viewContext->meta->styles []= '/media/css/icons.css';
 		$viewContext->meta->scripts []= '/media/js/misc.js';
