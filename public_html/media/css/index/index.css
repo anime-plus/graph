@@ -67,37 +67,31 @@ footer a:focus {
 	overflow: hidden;
 }
 
-#showcase nav {
+#showcase ul {
+	list-style-type: none;
 	position: absolute;
 	bottom: 0;
 	margin: 0;
 	padding: 0;
 	width: 205px;
 }
-#showcase nav ul {
-	list-style-type: none;
-	margin: 0;
-	padding: 0;
-}
-#showcase nav li {
+
+#showcase ul li {
 	display: inline-block;
 	padding: 0;
 	margin: 0;
 }
-#showcase nav li:not(:last-of-type) {
+#showcase ul li:not(:last-of-type) {
 	margin-bottom: 2em;
 }
-#showcase nav li a {
-	text-decoration: none;
+#showcase ul li span {
 	display: inline-block;
-	color: #aaa;
-}
-#showcase nav li.active a span,
-#showcase nav li:hover a span {
 	color: #1969CB;
+	line-height: 20px;
+	width: 165px;
+	float: left;
 }
-#showcase nav li.active i[class*='icon'],
-#showcase nav li:hover i[class*='icon'] {
+#showcase ul li i[class*='icon'] {
 	background-color: #1969CB;
 }
 
@@ -110,7 +104,6 @@ footer a:focus {
 }
 
 #showcase .tab {
-	display: none;
 	text-align: center;
 }
 #showcase .tab img {
@@ -121,9 +114,6 @@ footer a:focus {
 	max-height: 15em;
 }
 
-#showcase .tab:first-child {
-	display: block;
-}
 #showcase .tab p {
 	font-size: 110%;
 	width: 85%;
@@ -139,13 +129,7 @@ footer a:focus {
 	margin-top: 4px;
 	margin-right: 8px;
 }
-#showcase nav span {
-	text-decoration: none;
-	line-height: 20px;
-	width: 165px;
-	float: left;
-	display: inline-block;
-}
+
 .icon-mg           { background-position: 0px -42px; }
 .icon-suggestions  { background-position: -33px -42px; }
 .icon-achievements { background-position: -66px -42px; }
