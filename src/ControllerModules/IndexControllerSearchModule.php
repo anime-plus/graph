@@ -29,6 +29,8 @@ class IndexControllerSearchModule extends AbstractControllerModule
             $viewContext->viewName = 'error-user-invalid';
             
             $viewContext->meta->noIndex = true;
+
+            http_response_code(404);
             
             return;
         }

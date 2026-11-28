@@ -51,6 +51,9 @@ class UserController extends AbstractController
             $viewContext->userName = $controllerContext->userName;
             $viewContext->viewName = 'error-user-blocked';
             $viewContext->meta->title = 'User blocked - ' . Config::$title;
+
+            http_response_code(404);
+
             return;
         }
 
@@ -75,6 +78,8 @@ class UserController extends AbstractController
                 $viewContext->viewName = 'error-user-not-found';
 
                 $viewContext->meta->title = 'User not found &#8212; ' . Config::$title;
+
+                http_response_code(404);
 
                 return;
             }
