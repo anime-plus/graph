@@ -3,7 +3,7 @@ class UserController extends AbstractController
 {
     public static function getUserRegex()
     {
-        return '[0-9a-zA-Z_-]{2,}';
+        return '[\w-]{2,16}';
     }
 
     public static function parseRequest($url, &$controllerContext)
@@ -57,6 +57,26 @@ class UserController extends AbstractController
             return;
         }
 
+        if ($controllerContext->rawModule !== 'export')
+        {
+            $users = array_filter(explode(',', $_COOKIE['users'] ?? ''));
+
+            if (!in_array(strtolower($controllerContext->userName), $users))
+            {
+                $controllerContext->cache->bypass(true);
+
+                $viewContext->userName = $controllerContext->userName;
+
+                $viewContext->viewName = 'error-user-not-found';
+
+                $viewContext->meta->title = 'User not found - ' . Config::$title;
+
+                http_response_code(404);
+
+                return;
+            }
+        }
+
         $module = $controllerContext->module;
         HttpHeadersHelper::setCurrentHeader('Content-Type', $module::getContentType());
         $viewContext->media = $controllerContext->media;
@@ -70,20 +90,6 @@ class UserController extends AbstractController
         Database::selectUser($controllerContext->userName);
         $user = R::findOne('user', 'LOWER(name) = LOWER(?)', [$controllerContext->userName]);
         if (empty($user)) {
-            if (!isset($_GET['referral'])) {
-                $controllerContext->cache->bypass(true);
-
-                $viewContext->userName = $controllerContext->userName;
-
-                $viewContext->viewName = 'error-user-not-found';
-
-                $viewContext->meta->title = 'User not found &#8212; ' . Config::$title;
-
-                http_response_code(404);
-
-                return;
-            }
-
             $queue = new Queue(Config::$userQueuePath);
             $queueMedia = new Queue(Config::$userMediaQueuePath);
             $queueItem = new QueueItem(strtolower($controllerContext->userName));

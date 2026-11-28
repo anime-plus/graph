@@ -13,7 +13,7 @@ class IndexControllerSearchModule extends AbstractControllerModule
     
     public static function work(&$controllerContext, &$viewContext)
     {
-        $username = !empty($_POST['user-name']) ? trim($_POST['user-name']) : '';
+        $username = trim($_POST['user-name'] ?? '');
         
         if (empty($username)) {
             $viewContext->layoutName = null;
@@ -34,11 +34,25 @@ class IndexControllerSearchModule extends AbstractControllerModule
             
             return;
         }
-        
+
+        $users = array_filter(explode(',', $_COOKIE['users'] ?? ''));
+
+        if (!in_array(strtolower($username), $users))
+        {
+            $users[] = strtolower($username);
+        }
+
+        setcookie('users', implode(',', $users), [
+            'expires' => time() + 34560000,
+            'path' => '/',
+            'domain' => '',
+            'secure' => true,
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+
         $viewContext->layoutName = null;
-        
-        $uri = UserControllerProfileModule::url($username);
-        
-        HttpHeadersHelper::setCurrentHeader('Location', $uri . '?referral=search');
+
+        HttpHeadersHelper::setCurrentHeader('Location', UserControllerProfileModule::url($username));
     }
 }
