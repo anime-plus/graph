@@ -31,7 +31,7 @@
 								<td class="ord"><?php echo $i ++ ?></td>
 								<td class="title">
 									<a class="entries-trigger" data-sender="creator" data-id="<?php echo $creator->mal_id ?>" href="#">
-										<?php echo htmlspecialchars($creator->name) ?>
+										<?= Strings::encodeHTML($creator->name); ?>
 									</a>
 								</td>
 								<td class="count"><?php printf('%d', count($entries)) ?></td>

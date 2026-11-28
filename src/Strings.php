@@ -120,4 +120,9 @@ class Strings
 		}
 		return $default;
 	}
+
+	public static function encodeHTML($value)
+	{
+		return htmlspecialchars($value ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8', false);
+	}
 }

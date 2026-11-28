@@ -23,7 +23,7 @@
 							<td class="subject">
 								<ul>
 									<li>
-										<a target="_blank" href="<?php echo $entry->mal_link ?>" title="<?php echo htmlspecialchars($entry->title) ?>" rel="noreferrer">
+										<a target="_blank" href="<?php echo $entry->mal_link ?>" title="<?= $entry->title; ?>" rel="noreferrer">
 											<?php if ($entry->status == UserListStatus::Completing): ?>
 												<i data-tooltip="Completing" class="left icon-status-completing"></i>
 											<?php elseif ($entry->publishing_status == MediaStatus::NotYetPublished): ?>
@@ -31,7 +31,7 @@
 											<?php else: ?>
 												<i class="left icon-empty"></i>
 											<?php endif ?>
-											<?php echo htmlspecialchars($entry->title) ?>
+											<?= $entry->title; ?>
 										</a>
 									</li>
 								</ul>
@@ -48,8 +48,8 @@
 											<a href="#" class="delete-trigger">
 												<i data-tooltip="Hide" class="right icon-small-close"></i>
 											</a>
-											<a data-tooltip="<?php echo ucfirst(MediaRelation::toString($entry->relation_type)) ?>" href="<?php echo $entry->mal_link ?>" title="<?php echo htmlspecialchars($entry->title) ?>" target="_blank" rel="noreferrer">
-												<?php echo htmlspecialchars($entry->title) ?>
+											<a data-tooltip="<?php echo ucfirst(MediaRelation::toString($entry->relation_type)) ?>" href="<?php echo $entry->mal_link ?>" title="<?= $entry->title; ?>" target="_blank" rel="noreferrer">
+												<?= $entry->title; ?>
 											</a>
 										</li>
 									<?php endforeach ?>

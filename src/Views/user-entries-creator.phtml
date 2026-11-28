@@ -12,7 +12,7 @@
     <ul>
         <?php foreach ($viewContext->entries as $entry): ?>
             <li>
-                <a href="<?php echo $entry->mal_link; ?>" target="_blank" rel="noreferrer"><?php echo htmlspecialchars($entry->title); ?></a><span class="details">(<?php if ($entry->score): ?>rated with <?php echo $entry->score; ?><?php else: ?>unrated<?php endif; ?>)</span>
+                <a href="<?php echo $entry->mal_link; ?>" target="_blank" rel="noreferrer"><?= $entry->title; ?></a><span class="details">(<?php if ($entry->score): ?>rated with <?php echo $entry->score; ?><?php else: ?>unrated<?php endif; ?>)</span>
             </li>
         <?php endforeach; ?>
     </ul>

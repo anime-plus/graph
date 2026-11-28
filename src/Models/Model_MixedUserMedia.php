@@ -43,7 +43,11 @@ class Model_MixedUserMedia
 
         if (empty($this->title))
         {
-            $this->title = 'Unknown ' . Media::toString($this->media) . ' entry #' . $this->mal_id;
+            $this->title = 'Unknown ' . Media::toString($this->media) . ' #' . $this->mal_id;
+        }
+        else
+        {
+            $this->title = Strings::encodeHTML($this->title);
         }
 
         $this->mal_link = 'https://myanimelist.net/' . Media::toString($this->media) . '/' . $this->mal_id;

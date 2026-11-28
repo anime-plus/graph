@@ -44,9 +44,9 @@
 						<tr>
 							<td class="status status-<?php echo $mixedUserMedia->status ?>"></td>
 
-							<td class="title" data-sorter="<?php echo htmlspecialchars($mixedUserMedia->title) ?>">
+							<td class="title" data-sorter="<?= $mixedUserMedia->title; ?>">
 								<a target="_blank" href="<?php echo $mixedUserMedia->mal_link ?>" rel="noreferrer">
-									<?php echo htmlspecialchars($mixedUserMedia->title) ?>
+									<?= $mixedUserMedia->title; ?>
 								</a>
 							</td>
 

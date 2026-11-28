@@ -9,14 +9,14 @@
 			<ul>
 				<?php foreach ($viewContext->newRecommendations as $entry): ?>
 					<li>
-						<a target="_blank" href="<?php echo $entry->mal_link ?>" title="<?php echo htmlspecialchars($entry->title) ?>">
-							<img src="<?php echo $entry->picture_url ?>" alt="<?php echo htmlspecialchars($entry->title) ?>">
+						<a target="_blank" href="<?php echo $entry->mal_link ?>">
+							<img src="<?php echo $entry->picture_url ?>" alt="">
 						</a>
 
 						<div class="details-wrapper">
 							<div class="header">
-								<a target="_blank" href="<?php echo $entry->mal_link ?>" title="<?php echo htmlspecialchars($entry->title) ?>">
-									<?php echo htmlspecialchars($entry->title) ?>
+								<a target="_blank" href="<?php echo $entry->mal_link ?>" title="<?php echo $entry->title ?>">
+									<?php echo $entry->title ?>
 								</a>
 							</div>
 

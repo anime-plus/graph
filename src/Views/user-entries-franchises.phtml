@@ -17,7 +17,7 @@
 			<li>
 				<?php foreach ($franchise->ownEntries as $entry): ?>
 					<a target="_blank" href="<?php echo $entry->mal_link ?>" rel="noreferrer">
-						<?php echo htmlspecialchars($entry->title) ?>
+						<?= $entry->title; ?>
 					</a>
 					<span class="details">&nbsp;
 						(<?php echo TextHelper::getNumberedMediaUnitText($viewContext->media, $viewContext->media == Media::Anime
