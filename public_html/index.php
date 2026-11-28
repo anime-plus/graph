@@ -30,6 +30,8 @@ elseif (isset($_GET['e']))
 	{
 		$viewContext->viewName = 'error-404';
 		View::render($viewContext);
+
+		http_response_code(404);
 	}
 }
 else
@@ -90,6 +92,8 @@ else
 
 		$viewContext->viewName = 'error-404';
 		View::render($viewContext);
+
+		http_response_code(404);
 	}
 	catch (Exception $e)
 	{
