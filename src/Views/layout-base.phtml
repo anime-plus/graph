@@ -103,7 +103,7 @@ if (isset($viewContext->media)) {
 }
 ?>
 <div class="control-group input-append">
-<input type="search" name="user-name" placeholder="Your MAL username">
+<input type="text" name="user-name" minlength="2" maxlength="16" pattern="[\w\-]+" placeholder="Your MAL username">
 <button type="submit" name="submit" value="search" class="btn" data-tooltip="Search"><i class="icon-search"></i></button>
 </div>
 <div id="top-nav">

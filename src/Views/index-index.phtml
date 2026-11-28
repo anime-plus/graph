@@ -17,7 +17,7 @@
 <form action="<?php echo UrlHelper::absoluteUrl(IndexControllerSearchModule::url()); ?>" method="post" class="waitable search">
 <div class="control-group">
 <label for="mp-search">Start here:</label>
-<input type="search" name="user-name" id="mp-search" placeholder="Your MAL username" />
+<input type="text" minlength="2" maxlength="16" pattern="[\w\-]+" id="mp-search" placeholder="Your MAL username" name="user-name" />
 </div>
 </form>
 </div>
