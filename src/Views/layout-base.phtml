@@ -83,7 +83,7 @@ if (!$viewContext->headerDisabled) {
 ?>
 <div id="header">
 <div class="main-wrapper">
-<form action="<?php echo IndexControllerSearchModule::url(); ?>" method="post" class="waitable search">
+<form action="<?php echo IndexControllerSearchModule::url(); ?>" method="post" class="search">
 <div id="logo">
 <a href="<?php echo IndexControllerIndexModule::url(); ?>"><span><?php echo Config::$title; ?></span></a>
 <div class="sep"></div>
@@ -106,9 +106,9 @@ if (isset($viewContext->media)) {
 <button type="submit" name="submit" value="search" class="btn" data-tooltip="Search"><i class="icon-search"></i></button>
 </div>
 <div id="top-nav">
-<a href="<?php echo IndexControllerGlobalsModule::url(); ?>" class="waitable">Global stats</a>
+<a href="<?php echo IndexControllerGlobalsModule::url(); ?>">Global stats</a>
 <div class="sep"></div>
-<a href="<?php echo IndexControllerAboutModule::url(); ?>" class="waitable">About</a>
+<a href="<?php echo IndexControllerAboutModule::url(); ?>">About</a>
 </div>
 <div class="clear"></div>
 </form>
@@ -138,12 +138,5 @@ self::renderView();
 </div>
 <div class="clear"></div>
 </div>
-<div id="glider">
-<div>
-<div class="target"></div>
-<p>loading...</p>
-</div>
-</div>
-<span id="preloader"></span>
 </body>
 </html>

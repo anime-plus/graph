@@ -40,12 +40,6 @@ class WebMediaHelper
 		$viewContext->meta->scripts []= '/media/js/jquery.cookie.js';
 	}
 
-	public static function addGlider($viewContext)
-	{
-		$viewContext->meta->styles []= '/media/css/glider.css';
-		$viewContext->meta->scripts []= '/media/js/glider.js';
-	}
-
 	public static function addBasic($viewContext)
 	{
 		self::addJquery($viewContext);
@@ -54,7 +48,6 @@ class WebMediaHelper
 		$viewContext->meta->styles []= '/media/css/icons.css';
 		$viewContext->meta->scripts []= '/media/js/misc.js';
 		$viewContext->meta->scripts []= '/media/js/tooltips.js';
-		self::addGlider($viewContext);
 	}
 
 	public static function addHeader($viewContext)

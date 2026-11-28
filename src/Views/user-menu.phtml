@@ -5,7 +5,7 @@
 		<?php else: ?>
 			<li>
 		<?php endif ?>
-			<a class="waitable" href="<?php echo UserControllerProfileModule::url($viewContext->user->name) ?>">
+			<a href="<?php echo UserControllerProfileModule::url($viewContext->user->name) ?>">
 				<span><?php echo UserControllerProfileModule::getText($viewContext, null) ?></span>
 				<i title="<?php echo UserControllerProfileModule::getText($viewContext, null) ?>" class="icon-menu-profile"></i>
 			</a>
@@ -25,7 +25,7 @@
 					<?php else: ?>
 						<li>
 					<?php endif ?>
-						<a class="waitable" href="<?php echo $module::url($viewContext->user->name, $media) ?>">
+						<a href="<?php echo $module::url($viewContext->user->name, $media) ?>">
 							<span><?php echo $module::getText($viewContext, $media) ?></span>
 							<i title="<?php echo $module::getText($viewContext, $media) ?>" class="icon-menu-<?php $x = explode(' ', strtolower($module::getText($viewContext, $media))); echo end($x) ?>"></i>
 						</a>

@@ -14,7 +14,7 @@
 <div class="clear"></div>
 </div>
 <div id="start">
-<form action="<?php echo UrlHelper::absoluteUrl(IndexControllerSearchModule::url()); ?>" method="post" class="waitable search">
+<form action="<?php echo UrlHelper::absoluteUrl(IndexControllerSearchModule::url()); ?>" method="post" class="search">
 <div class="control-group">
 <label for="mp-search">Start here:</label>
 <input type="text" minlength="2" maxlength="16" pattern="[\w\-]+" id="mp-search" placeholder="Your MAL username" name="user-name" />
@@ -23,7 +23,7 @@
 </div>
 <footer>
 <ul class="horizontal">
-<li><a href="<?php echo UrlHelper::absoluteUrl(IndexControllerGlobalsModule::url()); ?>" class="waitable">Global stats</a></li>
-<li><a href="<?php echo UrlHelper::absoluteUrl(IndexControllerAboutModule::url()); ?>" class="waitable">About</a></li>
+<li><a href="<?php echo UrlHelper::absoluteUrl(IndexControllerGlobalsModule::url()); ?>">Global stats</a></li>
+<li><a href="<?php echo UrlHelper::absoluteUrl(IndexControllerAboutModule::url()); ?>">About</a></li>
 </ul>
 </footer>

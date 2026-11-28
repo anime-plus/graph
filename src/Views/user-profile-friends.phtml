@@ -9,7 +9,7 @@
 			<ul>
 				<?php foreach ($viewContext->friends as $friend): ?>
 					<li>
-						<a class="mg waitable" href="<?php echo UserControllerProfileModule::url($friend->name, $viewContext->name) ?>">
+						<a class="mg" href="<?php echo UserControllerProfileModule::url($friend->name, $viewContext->name) ?>">
 							<span><?php echo $friend->name ?></span>
 						</a>
 					</li>
