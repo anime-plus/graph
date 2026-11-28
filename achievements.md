@@ -1,6 +1,6 @@
 All genre-based achievements have 4 levels. Count-based badges have 12 levels, and score-based have 3 pseudo-levels. There are some other special badges awarded for achieving something big. In total, we have over 150 images that make you want to watch more anime or read more manga.
 
-If you're curious about titles that count towards certain badges, read [these files](https://github.com/anime-plus/graph/tree/master/data/achievement), but note that some genre-based achievements have their title list generated automatically from genres on myanimelist.net. These can also have additional titles added manually, to fill up genre holes left by myanimelist.net (e.g. sequel to a historical anime isn't tagged as such).
+If you're curious about titles that count towards certain badges, read [these files](https://github.com/anime-plus/graph/tree/main/data/achievement), but note that some genre-based achievements have their title list generated automatically from genres on myanimelist.net. These can also have additional titles added manually, to fill up genre holes left by myanimelist.net (e.g. sequel to a historical anime isn't tagged as such).
 
 Thresholds for manga/anime genres are 1/2% of titles (up to 10/20) for level 1, 2/4% (up to 20/40) for level 2, 4/8% (up to 40/80) for level 3 and 8/16% (up to 80/160) for the maximum level.
 
