@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width,initial-scale=1"" />
+<meta name="viewport" content="width=device-width" />
 <meta charset="utf-8" />
 <?php
 if (isset($viewContext->meta->noIndex)) {
@@ -14,8 +14,7 @@ if (isset($viewContext->meta->noIndex)) {
 <?php
 }
 ?>
-<title><?php echo isset($viewContext->meta->title) ? $viewContext->meta->title : Config::$title . ' &#8212; An extension of your myanimelist.net profile'; ?></title>
-<meta property="og:url" content="<?php echo UrlHelper::currentUrl(); ?>" />
+<title><?php echo isset($viewContext->meta->title) ? $viewContext->meta->title : Config::$title . ' - an extension of your myanimelist.net profile'; ?></title>
 <meta property="og:site_name" content="<?php echo Config::$title; ?>" />
 <meta property="og:title" content="<?php echo Config::$title; ?>" />
 <?php
