@@ -425,8 +425,9 @@ class UserControllerExportModule extends AbstractUserControllerModule
         imagesavealpha($img, true);
 
         $viewContext->layoutName = null;
-        HttpHeadersHelper::setCurrentHeader('Cache-Control', 'no-cache, must-revalidate');
-        HttpHeadersHelper::setCurrentHeader('Expires', 'Sat, 26 Jul 1997 05:00:00 GMT');
+
+        HttpHeadersHelper::setCurrentHeader('Cache-Control', 'public, max-age=3600');
+
         imagepng($img);
     }
 }
