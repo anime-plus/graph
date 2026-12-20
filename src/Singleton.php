@@ -1,34 +1,34 @@
 <?php
 interface ISingleton
 {
-	static function doInit();
+    static function doInit();
 }
 
 abstract class Singleton implements ISingleton
 {
-	static $initialized = [];
+    static $initialized = [];
 
     private static function isInitialized()
-	{
-		$initialized = in_array(static::class, static::$initialized, true);
+    {
+        $initialized = in_array(static::class, static::$initialized, true);
 
         if (!$initialized)
         {
             static::$initialized[] = static::class;
         }
 
-		return $initialized;
-	}
+        return $initialized;
+    }
 
-	public static function init()
-	{
-		if (!static::isInitialized())
-		{
-			static::doInit();
-		}
-	}
+    public static function init()
+    {
+        if (!static::isInitialized())
+        {
+            static::doInit();
+        }
+    }
 
-	private function __construct()
-	{
-	}
+    private function __construct()
+    {
+    }
 }

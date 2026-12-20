@@ -1,7 +1,7 @@
 <?php
 class UserMediaSubProcessorBasic extends UserMediaSubProcessor
 {
-	private $anime = 0;
+    private $anime = 0;
 
     private $animeArray = [];
 
@@ -19,8 +19,8 @@ class UserMediaSubProcessorBasic extends UserMediaSubProcessor
         $this->manga = intval((ceil($max / 300) ?: 1) * 300 - 300);
     }
 
-	public function getURLs($name)
-	{
+    public function getURLs($name)
+    {
         $i = 0;
 
         foreach (range(0, $this->anime, 300) as $offset)
@@ -38,16 +38,16 @@ class UserMediaSubProcessorBasic extends UserMediaSubProcessor
         }
 
         return array_merge($this->animeArray, $this->mangaArray);
-	}
+    }
 
-	public function process(array $documents, &$context)
-	{
-		Database::delete('usermedia', ['user_id' => $context->user->id]);
+    public function process(array $documents, &$context)
+    {
+        Database::delete('usermedia', ['user_id' => $context->user->id]);
 
         $year = date('y', strtotime('+26 hour'));
 
         foreach (Media::getConstList() as $media) {
-			$data = [];
+            $data = [];
 
             $range = $media === Media::Anime ? array_keys($this->animeArray) : array_keys($this->mangaArray);
 
@@ -66,10 +66,10 @@ class UserMediaSubProcessorBasic extends UserMediaSubProcessor
                     break;
                 }
 
-			foreach ($nodes as $root)
-			{
-				$mediaMalId = Strings::makeInteger($media === Media::Anime ? $root['anime_id'] : $root['manga_id']);
-				$score      = Strings::makeInteger($root['score']);
+            foreach ($nodes as $root)
+            {
+                $mediaMalId = Strings::makeInteger($media === Media::Anime ? $root['anime_id'] : $root['manga_id']);
+                $score      = Strings::makeInteger($root['score']);
 
                 $startDate = $root['start_date_string'] ?? '';
 
@@ -97,20 +97,20 @@ class UserMediaSubProcessorBasic extends UserMediaSubProcessor
                     $finishDate = '0000-00-00';
                 }
 
-				$status     = Strings::makeEnum($root['status'], [
-					1 => UserListStatus::Completing,
-					2 => UserListStatus::Finished,
-					3 => UserListStatus::OnHold,
-					4 => UserListStatus::Dropped,
-					6 => UserListStatus::Planned
-				], UserListStatus::Unknown);
+                $status     = Strings::makeEnum($root['status'], [
+                    1 => UserListStatus::Completing,
+                    2 => UserListStatus::Finished,
+                    3 => UserListStatus::OnHold,
+                    4 => UserListStatus::Dropped,
+                    6 => UserListStatus::Planned
+                ], UserListStatus::Unknown);
 
-				$finishedEpisodes = null;
-				$finishedChapters = null;
-				$finishedVolumes = null;
-				switch ($media)
-				{
-					case Media::Anime:
+                $finishedEpisodes = null;
+                $finishedChapters = null;
+                $finishedVolumes = null;
+                switch ($media)
+                {
+                    case Media::Anime:
                         $finishedEpisodes = Strings::makeInteger($root['num_watched_episodes']);
                         
                         if ($root['is_rewatching'])
@@ -118,34 +118,34 @@ class UserMediaSubProcessorBasic extends UserMediaSubProcessor
                             $finishedEpisodes = Strings::makeInteger($root['anime_num_episodes']);
                         }
                         
-						break;
-					case Media::Manga:
-						$finishedChapters = Strings::makeInteger($root['num_read_chapters']);
-						$finishedVolumes  = Strings::makeInteger($root['num_read_volumes']);
+                        break;
+                    case Media::Manga:
+                        $finishedChapters = Strings::makeInteger($root['num_read_chapters']);
+                        $finishedVolumes  = Strings::makeInteger($root['num_read_volumes']);
 
                         if ($root['is_rereading'])
                         {
                             $finishedChapters = Strings::makeInteger($root['manga_num_chapters']);
                             $finishedVolumes  = Strings::makeInteger($root['manga_num_volumes']);
                         }
-						break;
-					default:
-						throw new BadMediaException();
-				}
+                        break;
+                    default:
+                        throw new BadMediaException();
+                }
 
-				$data [] = [
-					'user_id' => $context->user->id,
-					'mal_id' => $mediaMalId,
-					'media' => $media,
-					'score' => $score,
-					'start_date' => $startDate,
-					'end_date' => $finishDate,
-					'finished_episodes' => $finishedEpisodes,
-					'finished_chapters' => $finishedChapters,
-					'finished_volumes' => $finishedVolumes,
-					'status' => $status,
-				];
-			}
+                $data [] = [
+                    'user_id' => $context->user->id,
+                    'mal_id' => $mediaMalId,
+                    'media' => $media,
+                    'score' => $score,
+                    'start_date' => $startDate,
+                    'end_date' => $finishDate,
+                    'finished_episodes' => $finishedEpisodes,
+                    'finished_chapters' => $finishedChapters,
+                    'finished_volumes' => $finishedVolumes,
+                    'status' => $status,
+                ];
+            }
             }
 
             $ydm = false;
@@ -191,11 +191,11 @@ class UserMediaSubProcessorBasic extends UserMediaSubProcessor
                 }
             }
 
-			Database::insert('usermedia', $data);
+            Database::insert('usermedia', $data);
 
-			$user = &$context->user;
+            $user = &$context->user;
 
-			R::store($user);
-		}
-	}
+            R::store($user);
+        }
+    }
 }

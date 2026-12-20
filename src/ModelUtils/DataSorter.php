@@ -12,25 +12,25 @@ class DataSorter
         {
             usort($entries, fn($a, $b) => strcmp(sprintf('%s%06d', $a->media, $a->mal_id), sprintf('%s%06d', $b->media, $b->mal_id)));
 
-			return;
+            return;
         }
         elseif ($sortType === self::Title)
         {
             usort($entries, fn($a, $b) => strnatcasecmp($a->title, $b->title));
 
-			return;
+            return;
         }
         elseif ($sortType === self::Score)
         {
             usort($entries, fn($a, $b) => (($b->score ?? 0) <=> ($a->score ?? 0)) ?: strnatcasecmp($a->title, $b->title));
 
-			return;
+            return;
         }
         elseif ($sortType === self::MeanScore)
         {
             usort($entries, fn($a, $b) => (($b->meanScore ?? 0) <=> ($a->meanScore ?? 0)) ?: strnatcasecmp($a->title, $b->title));
 
-			return;
+            return;
         }
 
         throw new RuntimeException('Bad sort type');

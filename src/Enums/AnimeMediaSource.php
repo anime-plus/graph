@@ -1,9 +1,9 @@
 <?php
 class AnimeMediaSource extends Enum
 {
-	const UNKNOWN = 0;
+    const UNKNOWN = 0;
     const ORIGINAL = 1;
-	const MANGA = 2;
+    const MANGA = 2;
     const FOUR_KOMA_MANGA = 3;
     const WEB_MANGA = 4;
     const NOVEL = 6;
@@ -19,23 +19,23 @@ class AnimeMediaSource extends Enum
     const MIXED_MEDIA = 16;
 
     public static function toString($source)
-	{
-		switch ($source)
-		{
-			case self::ORIGINAL:
-				return 'original';
-			case self::MANGA:
+    {
+        switch ($source)
+        {
+            case self::ORIGINAL:
+                return 'original';
+            case self::MANGA:
                 return 'manga';
             case self::FOUR_KOMA_MANGA:
                 return '4-koma manga';
-			case self::WEB_MANGA:
-				return 'web manga';
-			case self::NOVEL:
-				return 'novel';
-			case self::LIGHT_NOVEL:
-				return 'light novel';
-			case self::VISUAL_NOVEL:
-				return 'visual novel';
+            case self::WEB_MANGA:
+                return 'web manga';
+            case self::NOVEL:
+                return 'novel';
+            case self::LIGHT_NOVEL:
+                return 'light novel';
+            case self::VISUAL_NOVEL:
+                return 'visual novel';
             case self::GAME:
                 return 'game';
             case self::CARD_GAME:
@@ -53,7 +53,7 @@ class AnimeMediaSource extends Enum
             case self::MIXED_MEDIA:
                 return 'mixed media';
             default:
-				return 'unknown';
-		}
-	}
+                return 'unknown';
+        }
+    }
 }

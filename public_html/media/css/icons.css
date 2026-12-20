@@ -1,13 +1,13 @@
 [class^='icon-'],
 [class*=' icon-'] {
-	display: inline-block;
-	vertical-align: text-top;
-	line-height: 16px;
-	width: 16px;
-	height: 16px;
-	margin: 0;
-	background-repeat: no-repeat;
-	background-image: url('/media/img/icons.png');
+    display: inline-block;
+    vertical-align: text-top;
+    line-height: 16px;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    background-repeat: no-repeat;
+    background-image: url('/media/img/icons.png');
 }
 
 .icon-empty             { background: none; }

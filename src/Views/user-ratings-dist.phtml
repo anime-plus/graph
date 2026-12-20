@@ -1,169 +1,169 @@
 <div class="section rating-dist">
-	<h2>
-		Rating distribution
-	</h2>
-	<div class="section-body">
-		<?php if ($viewContext->ratingDistribution->getLargestGroupSize() == 0): ?>
-			<p>There is no information about any titles for this user.</p>
-			<p>Add a few titles and come back in <?php echo TextHelper::getTimeText($viewContext->updateWait, TextHelper::TIME_HOURS) ?>.<br>We'll be waiting for you.</p>
-		<?php else: ?>
-			<ul class="infobox">
-				<li>
-					<div>
-						<span class="prefix">Total rated</span>
-						<span class="subject"><?php printf('%d', $viewContext->ratingDistribution->getRatedCount()) ?></span>
-					</div>
-				</li>
-				<li>
-					<div>
-						<span class="prefix">Mean score</span>
-						<span class="subject"><?php printf('%.02f', $viewContext->ratingDistribution->getMeanScore()) ?></span>
-					</div>
-				</li>
-				<li>
-					<div>
-						<span class="prefix">Std dev.</span>
-						<span class="subject"><?php printf('%.02f', $viewContext->ratingDistribution->getStandardDeviation()) ?></span>
-					</div>
-				</li>
-				<li>
-					<div>
-						<a class="btn export-trigger" href="#">Export</a>
-					</div>
-				</li>
-			</ul>
+    <h2>
+        Rating distribution
+    </h2>
+    <div class="section-body">
+        <?php if ($viewContext->ratingDistribution->getLargestGroupSize() == 0): ?>
+            <p>There is no information about any titles for this user.</p>
+            <p>Add a few titles and come back in <?php echo TextHelper::getTimeText($viewContext->updateWait, TextHelper::TIME_HOURS) ?>.<br>We'll be waiting for you.</p>
+        <?php else: ?>
+            <ul class="infobox">
+                <li>
+                    <div>
+                        <span class="prefix">Total rated</span>
+                        <span class="subject"><?php printf('%d', $viewContext->ratingDistribution->getRatedCount()) ?></span>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <span class="prefix">Mean score</span>
+                        <span class="subject"><?php printf('%.02f', $viewContext->ratingDistribution->getMeanScore()) ?></span>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <span class="prefix">Std dev.</span>
+                        <span class="subject"><?php printf('%.02f', $viewContext->ratingDistribution->getStandardDeviation()) ?></span>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <a class="btn export-trigger" href="#">Export</a>
+                    </div>
+                </li>
+            </ul>
 
-			<div class="target-wrapper">
-				<div class="target"></div>
-				<div class="clear"></div>
-			</div>
+            <div class="target-wrapper">
+                <div class="target"></div>
+                <div class="clear"></div>
+            </div>
 
-			<div class="entries-wrapper">
-			</div>
+            <div class="entries-wrapper">
+            </div>
 
-			<div class="popup-wrapper">
-				<div class="export popup">
-					<div class="header">
-						<a class="close"><i class="icon-close"></i></a>
-						<h2>Image export</h2>
-					</div>
-					<div class="body">
-						<div class="custom-theme">
-							<form>
-								<?php $options = [
-									1 => 'Bar gradient - left',
-									2 => 'Bar gradient - right',
-									3 => 'Line gradient - left',
-									4 => 'Line gradient - right',
-									5 => 'Background',
-									6 => 'Text I - numbers',
-									7 => 'Text II - labels and %',
-									8 => 'Title',
-									9 => 'Icon',
-								]; ?>
-								<p>Select element:</p>
-								<select class="color" name="color">
-									<?php foreach ($options as $key => $text): ?>
-										<option value="<?php echo $key ?>"><?php echo $text ?></option>
-									<?php endforeach ?>
-								</select>
+            <div class="popup-wrapper">
+                <div class="export popup">
+                    <div class="header">
+                        <a class="close"><i class="icon-close"></i></a>
+                        <h2>Image export</h2>
+                    </div>
+                    <div class="body">
+                        <div class="custom-theme">
+                            <form>
+                                <?php $options = [
+                                    1 => 'Bar gradient - left',
+                                    2 => 'Bar gradient - right',
+                                    3 => 'Line gradient - left',
+                                    4 => 'Line gradient - right',
+                                    5 => 'Background',
+                                    6 => 'Text I - numbers',
+                                    7 => 'Text II - labels and %',
+                                    8 => 'Title',
+                                    9 => 'Icon',
+                                ]; ?>
+                                <p>Select element:</p>
+                                <select class="color" name="color">
+                                    <?php foreach ($options as $key => $text): ?>
+                                        <option value="<?php echo $key ?>"><?php echo $text ?></option>
+                                    <?php endforeach ?>
+                                </select>
                                 <p>Enter color code or <i>transparent</i>:</p>
                                 <input class="hex" type="text" value="#a4c0f4">
-								<div class="colorpicker"></div>
-							</form>
-						</div>
-						<div class="body-wrapper">
-							<p>You can export your rating distribution as an image, which updates along with your profile. How about putting it on <a target="_blank" href="https://myanimelist.net/editprofile.php" rel="noreferrer">your MAL profile</a>?</p><p>To bypass MAL cache, replace only the 10-digit number in the URL.</p>
-							<div class="combo-wrapper">
-								<p>Layout:</p>
-								<select class="type" name="type"></select>
-								<p>Theme:</p>
-								<select class="theme" name="theme"></select>
-								<div class="clear"></div>
-							</div>
-							<textarea readonly="readonly" name="bbcode"><?php
-								?>[url=<?php echo UrlHelper::absoluteUrl(UserControllerProfileModule::url($viewContext->user->name, $viewContext->media)) ?>]<?php
-								?>[img]<?php echo UserControllerExportModule::url($viewContext->user->name, $viewContext->media, '[1]') ?><?php
-								?>[/img]<?php
-								?>[/url]<?php
-							?></textarea>
-							<div class="preview">
-								<p>Preview (may be scaled):</p>
-								<img alt="Preview" src="/media/img/pixel.gif">
-							</div>
-						</div>
-						<div class="clear"></div>
-					</div>
-				</div>
-			</div>
+                                <div class="colorpicker"></div>
+                            </form>
+                        </div>
+                        <div class="body-wrapper">
+                            <p>You can export your rating distribution as an image, which updates along with your profile. How about putting it on <a target="_blank" href="https://myanimelist.net/editprofile.php" rel="noreferrer">your MAL profile</a>?</p><p>To bypass MAL cache, replace only the 10-digit number in the URL.</p>
+                            <div class="combo-wrapper">
+                                <p>Layout:</p>
+                                <select class="type" name="type"></select>
+                                <p>Theme:</p>
+                                <select class="theme" name="theme"></select>
+                                <div class="clear"></div>
+                            </div>
+                            <textarea readonly="readonly" name="bbcode"><?php
+                                ?>[url=<?php echo UrlHelper::absoluteUrl(UserControllerProfileModule::url($viewContext->user->name, $viewContext->media)) ?>]<?php
+                                ?>[img]<?php echo UserControllerExportModule::url($viewContext->user->name, $viewContext->media, '[1]') ?><?php
+                                ?>[/img]<?php
+                                ?>[/url]<?php
+                            ?></textarea>
+                            <div class="preview">
+                                <p>Preview (may be scaled):</p>
+                                <img alt="Preview" src="/media/img/pixel.gif">
+                            </div>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+            </div>
 
-			<script type="text/javascript">
-				var opt =
-				{
-					chart:
-					{
-						renderTo: $('.rating-dist .target')[0],
-						type: 'bar',
-						marginRight: 35
-					},
+            <script type="text/javascript">
+                var opt =
+                {
+                    chart:
+                    {
+                        renderTo: $('.rating-dist .target')[0],
+                        type: 'bar',
+                        marginRight: 35
+                    },
 
-					xAxis:
-					{
-						categories: <?php echo json_encode(array_map(function($x) { return $x == 0 ? '-' : $x; }, array_values($viewContext->ratingDistribution->getGroupsKeys()))) ?>,
-						title:
-						{
-							text: 'Rating'
-						}
-					},
+                    xAxis:
+                    {
+                        categories: <?php echo json_encode(array_map(function($x) { return $x == 0 ? '-' : $x; }, array_values($viewContext->ratingDistribution->getGroupsKeys()))) ?>,
+                        title:
+                        {
+                            text: 'Rating'
+                        }
+                    },
 
-					yAxis:
-					{
-						title:
-						{
-							text: 'Count',
-							margin: 15
-						}
-					},
+                    yAxis:
+                    {
+                        title:
+                        {
+                            text: 'Count',
+                            margin: 15
+                        }
+                    },
 
-					tooltip:
-					{
-						formatter: function()
-						{
-							var text;
-							if (this.x == '-')
-							{
-								text = 'Unrated titles: ' + this.y;
-							}
-							else
-							{
-								text = 'Titles rated with ' + this.x + ': ' + this.y;
-							}
-							var percent = this.y * 100.0 / <?php echo max(1, $viewContext->ratingDistribution->getTotalSize()) ?>;
-							text = text + ' (' + (Math.round(percent * 100.0) / 100.0) + '%)';
-							return text;
-						}
-					},
+                    tooltip:
+                    {
+                        formatter: function()
+                        {
+                            var text;
+                            if (this.x == '-')
+                            {
+                                text = 'Unrated titles: ' + this.y;
+                            }
+                            else
+                            {
+                                text = 'Titles rated with ' + this.x + ': ' + this.y;
+                            }
+                            var percent = this.y * 100.0 / <?php echo max(1, $viewContext->ratingDistribution->getTotalSize()) ?>;
+                            text = text + ' (' + (Math.round(percent * 100.0) / 100.0) + '%)';
+                            return text;
+                        }
+                    },
 
-					series:
-					[
-						{
-							data: <?php echo json_encode(array_values($viewContext->ratingDistribution->getGroupsSizes())) ?>,
-							point:
-							{
-								events:
-								{
-									click: function(e)
-									{
-										toggleEntries($('.rating-dist .entries-wrapper'), {'sender': 'ratings', 'filter-param': this.category});
-									}
-								}
-							}
-						}
-					]
-				};
+                    series:
+                    [
+                        {
+                            data: <?php echo json_encode(array_values($viewContext->ratingDistribution->getGroupsSizes())) ?>,
+                            point:
+                            {
+                                events:
+                                {
+                                    click: function(e)
+                                    {
+                                        toggleEntries($('.rating-dist .entries-wrapper'), {'sender': 'ratings', 'filter-param': this.category});
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                };
 
-				new Highcharts.Chart(opt);
-			</script>
-		<?php endif ?>
-	</div>
+                new Highcharts.Chart(opt);
+            </script>
+        <?php endif ?>
+    </div>
 </div>

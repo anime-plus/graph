@@ -1,37 +1,37 @@
 <?php
 class AutoLoader
 {
-	static $dirs;
+    static $dirs;
 
-	public static function init()
-	{
-		$directoryIterator = new RecursiveDirectoryIterator(__DIR__);
-		$iterator = new RecursiveIteratorIterator($directoryIterator);
-		$dirs = [];
-		foreach ($iterator as $file)
-		{
-			if ($file->isDir())
-			{
-				$dirs []= $file->getRealPath();
-			}
-		}
-		$dirs = array_unique($dirs);
-		self::$dirs = $dirs;
-	}
+    public static function init()
+    {
+        $directoryIterator = new RecursiveDirectoryIterator(__DIR__);
+        $iterator = new RecursiveIteratorIterator($directoryIterator);
+        $dirs = [];
+        foreach ($iterator as $file)
+        {
+            if ($file->isDir())
+            {
+                $dirs []= $file->getRealPath();
+            }
+        }
+        $dirs = array_unique($dirs);
+        self::$dirs = $dirs;
+    }
 
-	public static function load($className)
-	{
-		$name = $className . '.php';
+    public static function load($className)
+    {
+        $name = $className . '.php';
 
-		foreach (self::$dirs as $dir)
-		{
-			$path = $dir . DIRECTORY_SEPARATOR . $name;
-			if (file_exists($path))
-			{
-				include $path;
-			}
-		}
-	}
+        foreach (self::$dirs as $dir)
+        {
+            $path = $dir . DIRECTORY_SEPARATOR . $name;
+            if (file_exists($path))
+            {
+                include $path;
+            }
+        }
+    }
 }
 
 AutoLoader::init();

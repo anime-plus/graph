@@ -9,17 +9,17 @@ $media = R::getAll($query);
 $mediaIds = [];
 foreach ($media as $entry)
 {
-	try
-	{
-		$mediaIds []= TextHelper::serializeMediaId($entry);
-	}
-	catch (InvalidArgumentException $e)
-	{
-		echo 'Media ' . print_r($entry) . ' cannot be serialized';
-	}
+    try
+    {
+        $mediaIds []= TextHelper::serializeMediaId($entry);
+    }
+    catch (InvalidArgumentException $e)
+    {
+        echo 'Media ' . print_r($entry) . ' cannot be serialized';
+    }
 }
 
 $mediaQueue->enqueueMultiple(array_map(function($mediaId)
-	{
-		return new QueueItem($mediaId);
-	}, $mediaIds));
+    {
+        return new QueueItem($mediaId);
+    }, $mediaIds));

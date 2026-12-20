@@ -1,14 +1,14 @@
 .target {
-	height: 210px;
+    height: 210px;
 }
 ul.infobox {
-	height: 200px;
+    height: 200px;
 }
 .section-body {
-	margin-bottom: 2em;
+    margin-bottom: 2em;
 }
 
 .queue-sizes .target-wrapper,
 .queue-sizes .target {
-	width: 100%;
+    width: 100%;
 }
