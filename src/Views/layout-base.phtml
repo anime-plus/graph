@@ -1,43 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width" />
-<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width"/>
+<meta charset="utf-8"/>
 <?php
 if (isset($viewContext->meta->noIndex)) {
 ?>
-<meta name="robots" content="noindex,nofollow" />
+<meta name="robots" content="noindex,nofollow"/>
 <?php
 } else {
 ?>
-<meta name="robots" content="index,follow" />
+<meta name="robots" content="index,follow"/>
 <?php
 }
 ?>
 <title><?php echo isset($viewContext->meta->title) ? $viewContext->meta->title : Config::$title . ' - an extension of your myanimelist.net profile'; ?></title>
-<meta property="og:site_name" content="<?php echo Config::$title; ?>" />
-<meta property="og:title" content="<?php echo Config::$title; ?>" />
+<meta property="og:site_name" content="<?php echo Config::$title; ?>"/>
+<meta property="og:title" content="<?php echo Config::$title; ?>"/>
 <?php
 if (isset($viewContext->meta->description)) {
 ?>
-<meta property="og:description" content="<?php echo $viewContext->meta->description; ?>" />
+<meta property="og:description" content="<?php echo $viewContext->meta->description; ?>"/>
 <?php
 }
 ?>
-<meta property="og:image" content="/media/img/logo-fb.png" />
+<meta property="og:image" content="/media/img/logo-fb.png"/>
 <?php
 if (isset($viewContext->meta->description)) {
 ?>
-<meta name="description" content="<?php echo $viewContext->meta->description ?>" />
+<meta name="description" content="<?php echo $viewContext->meta->description ?>"/>
 <?php
 }
 ?>
-<link type="image/png" rel="shortcut icon" href="/image/32.png" />
+<link type="image/png" rel="shortcut icon" href="/image/32.png"/>
 <?php
 if (isset($viewContext->meta->styles)) {
     foreach ($viewContext->meta->styles as $style) {
 ?>
-<link type="text/css" rel="stylesheet" href="<?php echo $style; ?>" />
+<link type="text/css" rel="stylesheet" href="<?php echo $style; ?>"/>
 <?php
     }
 }
@@ -97,7 +97,7 @@ if (!$viewContext->headerDisabled) {
 
 if (isset($viewContext->media)) {
 ?>
-<input type="hidden" name="media" value="<?php echo $viewContext->media ?>" />
+<input type="hidden" name="media" value="<?php echo $viewContext->media ?>"/>
 <?php
 }
 ?>
