@@ -51,19 +51,6 @@ class View
             return;
         }
 
-        $output = str_replace(' />', '/>', $output);
-        $output = str_replace(' >', '>', $output);
-        $output = preg_replace_callback('/<[^>]+>/', function($m)
-        {
-            return str_replace("\t", '    ', $m[0]);
-        }, $output);
-        $output = str_replace(["\t", "\r", "\n", '    '], '', $output);
-        $i = strpos($output, '  ');
-        while ($i !== false)
-        {
-            $output = substr_replace($output, '', $i, 1);
-            $i = strpos($output, '  ', $i);
-        }
-        echo $output;
+        echo str_replace(['    ', "\n"], '', $output);
     }
 }
