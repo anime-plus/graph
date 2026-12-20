@@ -275,12 +275,9 @@ class RecommendationsEngine
     {
         $titles = Model_MixedUserMedia::attachMissingRelations($this->list, $this->media);
 
-        $titles = array_filter($titles, function ($title)
-        {
-            return $title->status !== UserListStatus::Planned && $title->status !== UserListStatus::Dropped && !empty($title->relations);
-        });
+        $titles = array_filter($titles, fn($title) => $title->status !== UserListStatus::Planned && $title->status !== UserListStatus::Dropped && !empty($title->relations));
 
-        DataSorter::sort($titles, DataSorter::Title);
+        DataSorter::sort($titles, DataSorter::Score);
 
         return $titles;
     }
