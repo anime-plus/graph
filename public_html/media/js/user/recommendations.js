@@ -1,161 +1,135 @@
-$(function()
-{
-    var userName = $('#user-name').val();
-    var media = $('#media').val();
+$(function () {
+    $.fx.off = true;
+    
+    const username = $('#user-name').val().toLowerCase();
 
-    if (typeof(Storage) === 'undefined')
-    {
-        $('.missing .delete-trigger').hide();
+    const media = $('#media').val();
+
+    const key = `recommendations.${media}.${username}`;
+
+    if (typeof localStorage === 'undefined') {
+        $('.missing .delete-trigger').hide(0);
+
         return;
     }
 
+    let usernames = localStorage.getItem('hidden');
 
+    if (usernames) {
+        localStorage.removeItem('hidden');
+        
+        usernames = JSON.parse(usernames.toLowerCase());
 
-    var readHidden = function(userName)
-    {
-        var storageHidden = typeof(localStorage.hidden) !== 'undefined'
-            ? JSON.parse(localStorage.hidden)
-            : {};
-        if (userName in storageHidden)
-        {
-            return storageHidden[userName];
+        for (const [username, entries] of Object.entries(usernames)) {
+            localStorage.setItem(`recommendations.anime.${username}`, entries.filter((e) => (e[0] === 'a')).join(',').replaceAll('anime', ''));
+            localStorage.setItem(`recommendations.manga.${username}`, entries.filter((e) => (e[0] === 'm')).join(',').replaceAll('manga', ''));
         }
-        return [];
     }
 
+    let entries = localStorage.getItem(key);
 
+    entries = new Set(entries ? entries.split(',') : []);
 
-    var writeHidden = function(userName, hidden)
-    {
-        //filter out duplicates
-        hidden = hidden.filter(function(el,index,arr)
-        {
-            return index == arr.indexOf(el);
-        });
-        var storageHidden = typeof(localStorage.hidden) !== 'undefined'
-            ? JSON.parse(localStorage.hidden)
-            : {};
-        storageHidden[userName] = hidden;
-        //filter out empty users
-        for (var key in storageHidden)
-        {
-            if (storageHidden[key].length == 0)
-            {
-                delete storageHidden[key]; //it's safe in js
-            }
+    let saveDebounce;
+
+    const save = () => {
+        if (saveDebounce) {
+            clearTimeout(saveDebounce);
         }
-        localStorage.hidden = JSON.stringify(storageHidden);
+
+        saveDebounce = setTimeout(() => {
+            localStorage.setItem(key, [...entries].join(','));
+        }, 100);
     }
 
-    var hide = function(target, fast)
-    {
-        var prevState = $.fx.off;
-        if (fast)
-        {
-            $.fx.off = true;
-        }
-        target.addClass('hidden');
-        target.slideUp(function()
-        {
-            var tr = target.parents('tr');
-            var ul = target.parents('ul');
-            target.hide();
-            if (ul.find('li:not(.hidden)').length == 0)
-            {
-                tr.find('td').slideUp('fast');
-            }
-        });
+    const clear = () => {
+        entries.clear();
 
-        var hidden = readHidden(userName);
-        var filtered = $.grep(hidden, function(item, index)
-        {
-            return item.indexOf(media) == 0;
-        });
-        $('.missing .undelete-msg strong').text(filtered.length);
-        $('.missing .undelete-msg').slideDown();
-        $.fx.off = prevState;
+        localStorage.removeItem(key);
     }
 
-    $('.missing .delete-trigger').click(function(e)
-    {
-        var key = $(this).parents('li').attr('data-id');
-        var hidden = readHidden(userName);
-        hidden.push(key);
-        writeHidden(userName, hidden);
-        $('[data-id=\'' + key + '\']').each(function () {
-            hide($(this), false);
+    let hideDebounce;
+
+    const hide = (target) => {
+        target.prop('hidden', true);
+
+        if (target.parents('ul').find('li:not([hidden])').length === 0) {
+            target.parents('tr').prop('hidden', true);
+        }
+
+        if (hideDebounce) {
+            clearTimeout(hideDebounce);
+        }
+
+        hideDebounce = setTimeout(() => {
+            $('.missing .undelete-msg strong').text(entries.size);
+            $('.missing .undelete-msg').show(0);
+        }, 100);
+    }
+
+    for (const e of [...entries]) {
+        $(`[data-id="${e}"]`).each(function () {
+            hide($(this));
         });
+    }
+
+    $('.missing .delete-trigger').click(function (e) {
         e.preventDefault();
+
+        const li = $(this).parents('li');
+        
+        const id = li.attr('data-id');
+
+        entries.add(id);
+
+        save();
+
+        hide(li);
     });
 
     $('.missing .delete-trigger-alt-setting, .missing .delete-trigger-alt-version, .missing .delete-trigger-spin-off, .missing .delete-trigger-character, .missing .delete-trigger-summary, .missing .delete-trigger-side-story, .missing .delete-trigger-other').click(function (e) {
         e.preventDefault();
 
-        var type = 'Other';
+        const c = $(this).attr('class').replace('delete-trigger-', '');
 
-        var c = $(this).attr('class').replace('delete-trigger-', '');
+        let title = 'Other';
 
         if (c === 'alt-setting') {
-            type = 'Alt. setting';
+            title = 'Alt. setting';
         } else if (c === 'alt-version') {
-            type = 'Alt. version';
+            title = 'Alt. version';
         } else if (c === 'spin-off') {
-            type = 'Spin-off';
+            title = 'Spin-off';
         } else if (c === 'character') {
-            type = 'Character';
+            title = 'Character';
         } else if (c === 'summary') {
-            type = 'Summary';
+            title = 'Summary';
         } else if (c === 'side-story') {
-            type = 'Side story';
+            title = 'Side story';
         }
 
-        $('[data-tooltip="' + type + '"]').each(function () {
-            var id = $(this).parents('li').attr('data-id');
+        $(`[data-tooltip="${title}"]`).each(function () {
+            const li = $(this).parents('li');
 
-            var ids = readHidden(userName);
+            const id = li.attr('data-id');
 
-            ids.push(id);
+            entries.add(id);
 
-            writeHidden(userName, ids);
+            save();
 
-            $('[data-id="' + id + '"]').each(function () {
-                hide($(this), true);
-            });
+            hide(li);
         });
     });
 
-    $('.missing .undelete-trigger').click(function(e)
-    {
-        var hidden = readHidden(userName);
-        var filtered = $.grep(hidden, function(item, index)
-        {
-            return item.indexOf(media) != 0;
-        });
-        writeHidden(userName, filtered);
-
-        $('.missing .undelete-msg').slideUp(function()
-        {
-            $('.missing li.hidden').each(function()
-            {
-                $(this).parents('tr').find('td').slideDown();
-                $(this).slideDown();
-            });
-            $('.missing li.hidden').removeClass('hidden');
-        });
+    $('.missing .undelete-trigger').click(function (e) {
         e.preventDefault();
-    });
 
+        clear();
 
-
-    var hidden = readHidden(userName);
-    for (var i in hidden)
-    {
-        var key = hidden[i];
-        if (key.indexOf(media) == 0)
-        {
-            $('[data-id=\'' + key + '\']').each(function () {
-                hide($(this), true);
+        $('.missing .undelete-msg').hide(0, function () {
+            $('.missing li[hidden], .missing tr[hidden]').each(function () {
+                $(this).prop('hidden', false);
             });
-        }
-    }
+        });
+    });
 });
