@@ -277,6 +277,7 @@ class RecommendationsEngine
 
         $titles = array_filter($titles, fn($title) => $title->status !== UserListStatus::Planned && $title->status !== UserListStatus::Dropped && !empty($title->relations));
 
+        DataSorter::sort($titles, DataSorter::Title);
         DataSorter::sort($titles, DataSorter::Score);
 
         return $titles;
