@@ -37,6 +37,7 @@
         "type": "title",
         "titles":
         [
+            "A64616", //5-56 Hokuto no Ken: Akanai Tobira-hen
             "A32998", //91 Days
             "A33964", //91 Days: Mijikai Rousoku
             "A34777", //91 Days: Toki no Asase/Subete no Kinou/Ashita, Mata Ashita
@@ -128,6 +129,8 @@
             "A2344", //Choujin Densetsu Urotsukidouji: Inferno Road
             "A2343", //Choujin Densetsu Urotsukidouji: Mirai-hen
             "A37338", //Chuukan Kanriroku Tonegawa
+            "A48861", //Chuukou Ikkan!! Kimetsu Gakuen Monogatari: Kimetsu no Utage Tokubetsu-hen
+            "A47398", //Chuukou Ikkan!! Kimetsu Gakuen Monogatari: Valentine-hen
             "A1470", //City Hunter
             "A1471", //City Hunter 2
             "A1472", //City Hunter 3
@@ -184,6 +187,7 @@
             "A5152", //Dragon Ball: Ossu! Kaette Kita Son Gokuu to Nakama-tachi!!
             "A2520", //Dragon Ball Specials
             "A30694", //Dragon Ball Super
+            "A63367", //Dragon Ball Super: Beerus
             "A36946", //Dragon Ball Super: Broly
             "A38653", //Dragon Ball Super: Broly - Skytree Super
             "A10017", //Dragon Ball: Super Saiya-jin Zetsumetsu Keikaku
@@ -352,6 +356,9 @@
             "A967", //Hokuto no Ken
             "A1356", //Hokuto no Ken 2
             "A1358", //Hokuto no Ken Movie
+            "A56646", //Hokuto no Ken: Fist of the North Star (2026)
+            "A62987", //Hokuto no Ken: Kenougun Zako-tachi no Banka
+            "A64378", //Hokuto no Ken: Kenougun Zako-tachi no Banka Part 2
             "A7363", //Hokuto No Ken: Legend of Heroes
             "A2174", //Hokuto no Ken: Raoh Gaiden Gekitou-hen
             "A1773", //Hokuto no Ken: Raoh Gaiden Junai-hen
@@ -394,9 +401,11 @@
             "A6375", //Kagaku Ninja-tai Gatchaman F
             "A3153", //Kagaku Ninja-tai Gatchaman (Movie)
             "A52588", //Kaijuu 8-gou
-            "A59490", //Kaijuu 8-gou: Hoshina no Kyuujitsu
             "A59177", //Kaijuu 8-gou 2nd Season
-            "A59489", //Kaijuu 8-gou Movie
+            "A59490", //Kaijuu 8-gou: Hoshina no Kyuujitsu
+            "A63138", //Kaijuu 8-gou: Narumi no Heijitsu
+            "A59489", //Kaijuu 8-gou Recap
+            "A62390", //Kaijuu 8-gou The Game
             "A496", //Kamui no Ken
             "A2243", //Karasu Tengu Kabuto
             "A3726", //Karasu Tengu Kabuto: Ougon no Me no Kemono
@@ -428,6 +437,8 @@
             "A47778", //Kimetsu no Yaiba: Yuukaku-hen
             "A40456", //Kimetsu no Yaiba Movie: Mugen Ressha-hen
             "A59192", //Kimetsu no Yaiba Movie 1: Mugenjou-hen - Akaza Sairai
+            "A62184", //Kimetsu no Yaiba Movie: Mugenjou-hen Manner Eizou
+            "A61179", //Kimetsu no Yaiba x MLB
             "A12031", //Kingdom
             "A17389", //Kingdom 2nd Season
             "A40682", //Kingdom 3rd Season
@@ -563,6 +574,7 @@
             "A9716", //Rurouni Kenshin: Review Special
             "A12067", //Rurouni Kenshin Special
             "A4664", //Rurouni Kenshin: Special Techniques
+            "A54022", //Saikyou Donbei x Hanma Baki: Saikyou no Dongitsune Genrutsutsu
             "A1254", //Saint Seiya
             "A1256", //Saint Seiya: Jashin Eris
             "A1258", //Saint Seiya: Kamigami no Atsuki Tatakai
