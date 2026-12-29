@@ -305,6 +305,7 @@
             "A3014", //Ginga Eiyuu Densetsu: Waga Yuku wa Hoshi no Taikai
             "A915", //Ginga Densetsu Weed
             "A589", //Ginga Nagareboshi Gin
+            "A65499", //Ginga Nagareboshi Gin (OVA)
             "A3907", //Ginga Sengoku Gunyuuden Rai
             "A37349", //Goblin Slayer
             "A38807", //Goblin Slayer: Bouken Kiroku Youshi - Adventure Sheet
@@ -403,7 +404,6 @@
             "A53273", //JoJo no Kimyou na Bouken Part 6: Stone Ocean Part 3
             "A3603", //JoJo no Kimyou na Bouken: Phantom Blood
             "A41306", //JoJo no Kimyou na Bouken: Phantom Blood Pilot
-            "A52593", //JoJo no Kimyou na Bouken: The Real 4-D Dio no Sekai
             "A12413", //Jormungand
             "A13331", //Jormungand: Perfect Order
             "A15735", //Jormungand: Perfect Order Recap
@@ -844,6 +844,8 @@
             "A42880", //Yuu☆Yuu☆Hakusho: Eizou Hakusho - Opening Ending Encyclopedia
             "A883", //Yuu☆Yuu☆Hakusho: Meikai Shitou-hen - Honoo no Kizuna
             "A882", //Yuu☆Yuu☆Hakusho (Movie)
+            "A12455", //Yuu☆Yuu☆Hakusho: Mu Mu Hakusho - Nightmare Hakusho
+            "A6964", //Yuu☆Yuu☆Hakusho Picture Drama
             "A36951", //Yuu☆Yuu☆Hakusho: Two Shots/Noru ka Soru ka
             "A11837" //Zetman
         ]
