@@ -158,6 +158,8 @@
             "A31050", //Cyborg 009 VS Devilman
             "A18795", //Dagram vs. Round-Facer
             "A7122", //Dai Yamato Zero-gou
+            "A956", //Daikuu Maryuu Gaiking
+            "A61045", //Daikuu Maryuu Gaiking Neo
             "A1178", //Detonator Orgun
             "A3702", //Detroit Metal City
             "A5065", //Detroit Metal City: Birth of the Metal Devil
@@ -171,6 +173,12 @@
             "A1726", //Devil May Cry
             "A2318", //Dog Soldier
             "A5593", //Dogs: Bullets & Carnage
+            "A38668", //Dorohedoro
+            "A41053", //Dorohedoro: Ma no Omake
+            "A57779", //Dorohedoro Season 2
+            "A37520", //Dororo
+            "A11471", //Dororo Pilot
+            "A5760", //Dororo to Hyakkimaru
             "A29605", //Double Hard
             "A223", //Dragon Ball
             "A12231", //Dragon Ball: Episode of Bardock
@@ -259,6 +267,8 @@
             "A408", //Final Fantasy VII: Last Order
             "A4298", //Futari no Joe
             "A21821", //Fuuun Ishin Dai Shogun
+            "A3101", //F-Zero: Falcon Densetsu
+            "A1845", //Gaiking: Legend of Daiku-Maryu
             "A37657", //Gakuen Basara
             "A25183", //Gangsta.
             "A31561", //Gangsta. Recap
@@ -296,7 +306,12 @@
             "A3014", //Ginga Eiyuu Densetsu: Waga Yuku wa Hoshi no Taikai
             "A915", //Ginga Densetsu Weed
             "A589", //Ginga Nagareboshi Gin
+            "A65499", //Ginga Nagareboshi Gin (OVA)
             "A3907", //Ginga Sengoku Gunyuuden Rai
+            "A37349", //Goblin Slayer
+            "A38807", //Goblin Slayer: Bouken Kiroku Youshi - Adventure Sheet
+            "A39576", //Goblin Slayer: Goblin's Crown
+            "A47160", //Goblin Slayer II
             "A5250", //God Mazinger
             "A43692", //Gokushufudou
             "A48707", //Gokushufudou Part 2
@@ -323,6 +338,7 @@
             "A4385", //Great Mazinger tai Getter Robo
             "A4386", //Great Mazinger tai Getter Robo G: Kuuchuu Dai-Gekitotsu
             "A245", //Great Teacher Onizuka
+            "A41043", //Great Teacher Onizuka Recaps
             "A3481", //Grendizer: Getter Robo G - Great Mazinger Kessen! Daikaijuu
             "A31467", //Grendizer Giga
             "A56189", //Grendizer U
@@ -390,7 +406,6 @@
             "A53273", //JoJo no Kimyou na Bouken Part 6: Stone Ocean Part 3
             "A3603", //JoJo no Kimyou na Bouken: Phantom Blood
             "A41306", //JoJo no Kimyou na Bouken: Phantom Blood Pilot
-            "A52593", //JoJo no Kimyou na Bouken: The Real 4-D Dio no Sekai
             "A12413", //Jormungand
             "A13331", //Jormungand: Perfect Order
             "A15735", //Jormungand: Perfect Order Recap
@@ -512,6 +527,7 @@
             "A16255", //Meisou-Ou Border
             "A1879", //Midnight Eye: Gokuu
             "A1880", //Midnight Eye: Gokuu II
+            "A64056", //Mirai no Lemon Sour x Final Fantasy VII Rebirth CM
             "A5386", //Miyamoto Musashi: Souken ni Haseru Yume
             "A1941", //Moonlight Mile 1st Season: Lift Off
             "A2929", //Moonlight Mile 2nd Season: Touch Down
@@ -634,6 +650,23 @@
             "A3398", //Shin Hurricane Polymar
             "A5485", //Shin Mazinger Shougeki! Z-Hen
             "A9749", //Shin Otokogi
+            "A16498", //Shingeki no Kyojin
+            "A19285", //Shingeki no Kyojin: Ano Hi Kara
+            "A42091", //Shingeki no Kyojin: Chronicle
+            "A39478", //Shingeki no Kyojin in the Dome: Heishi-tachi no Hoshizora
+            "A25781", //Shingeki no Kyojin: Kuinaki Sentaku
+            "A23775", //Shingeki no Kyojin Movie 1: Guren no Yumiya
+            "A23777", //Shingeki no Kyojin Movie 2: Jiyuu no Tsubasa
+            "A59571", //Shingeki no Kyojin Movie: Kanketsu-hen - The Last Attack
+            "A18397", //Shingeki no Kyojin OVA
+            "A25777", //Shingeki no Kyojin Season 2
+            "A36702", //Shingeki no Kyojin Season 2 Movie: Kakusei no Houkou
+            "A35760", //Shingeki no Kyojin Season 3
+            "A38524", //Shingeki no Kyojin Season 3 Part 2
+            "A40028", //Shingeki no Kyojin: The Final Season
+            "A48583", //Shingeki no Kyojin: The Final Season Part 2
+            "A51535", //Shingeki no Kyojin: The Final Season - Kanketsu-hen
+            "A35122", //Shingeki no Kyotou
             "A4810", //Shinzou Ningen Casshern
             "A1913", //Shonan Junai Gumi!
             "A52642", //Shounen Sunday CM: Shijou Saikyou no Deshi Kenichi
@@ -646,6 +679,7 @@
             "A1764", //Slam Dunk (Movie)
             "A2498", //Slam Dunk: Shouhoku Saidai no Kiki Moero Sakuragi Hanamichi
             "A1861", //Slam Dunk: Zenkoku Seiha Da Sakuragi Hanamichi
+            "A49739", //Snickers x Shingeki no Kyojin
             "A1285", //Soukihei MD Geist
             "A2582", //Soukou Kihei Votoms
             "A2584", //Soukou Kihei Votoms: Big Battle
@@ -735,6 +769,7 @@
             "A6941", //Toriko: Jump Super Anime Tour 2009 Special
             "A17699", //Toriko Movie: Bishokushin no Special Menu
             "A658", //Touhai Densetsu Akagi: Yami ni Maiorita Tensai
+            "A1980", //Trava: Fist Planet
             "A6", //Trigun
             "A4106", //Trigun: Badlands Rumble
             "A52093", //Trigun Stampede
@@ -766,6 +801,7 @@
             "A40554", //"Uchuu Senkan Yamato" to Iu Jidai: Seireki 2202-nen no Sentaku
             "A1985", //UFO Robo Grendizer
             "A4387", //UFO Robo Grendizer tai Great Mazinger
+            "A13303", //Usogui
             "A36858", //Usuzumizakura: Garo
             "A732", //Vampire Hunter D
             "A543", //Vampire Hunter D: Bloodlust
@@ -794,6 +830,7 @@
             "A43697", //Yasuke
             "A10113", //Yokohama Meibutsu: Otoko Katayama-gumi!
             "A32615", //Youjo Senki
+            "A49233", //Youjo Senki II
             "A37055", //Youjo Senki Movie
             "A49236", //Youjo Senki: Sabaku no Pasta Daisakusen
             "A34904", //Youjo Senki: Senkyou Houkoku
@@ -812,6 +849,8 @@
             "A42880", //Yuu☆Yuu☆Hakusho: Eizou Hakusho - Opening Ending Encyclopedia
             "A883", //Yuu☆Yuu☆Hakusho: Meikai Shitou-hen - Honoo no Kizuna
             "A882", //Yuu☆Yuu☆Hakusho (Movie)
+            "A12455", //Yuu☆Yuu☆Hakusho: Mu Mu Hakusho - Nightmare Hakusho
+            "A6964", //Yuu☆Yuu☆Hakusho Picture Drama
             "A36951", //Yuu☆Yuu☆Hakusho: Two Shots/Noru ka Soru ka
             "A11837" //Zetman
         ]
